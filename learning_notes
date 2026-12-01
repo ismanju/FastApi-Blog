@@ -1,0 +1,52 @@
+# FastAPI Notes (Day 1)
+
+## 1. What is an API?
+- An API is the waiter between the frontend (customer) and the database (kitchen).
+- The frontend asks, the API fetches, and the answer comes back, usually as JSON.
+
+## 2. What is FastAPI?
+- A Python tool for building APIs quickly.
+- Gives free auto docs at /docs.
+- Commonly used for AI/LLM backends.
+
+## 3. Setup and run
+pip install fastapi uvicorn
+uvicorn main:app --reload
+
+- main = file name (main.py), app = variable inside it.
+- --reload restarts the server when you save.
+
+## 4. Core code
+from fastapi import FastAPI
+app = FastAPI()   # creates your app (the server object)
+
+@app.get("/")     # decorator: GET request to "/" runs the function below
+def home():
+    return {"message": "Hello World!"}   # dict becomes JSON automatically
+
+## 5. Key terms
+- Route: a URL plus the function that handles it
+- Decorator (@): attaches a URL and method to a function
+- GET: a request that asks for data
+- JSON: text format for sending data, looks like a Python dict
+- Dictionary: {"key": "value"} pairs
+- List of dicts: [{...}, {...}], our fake database of posts
+
+## 6. HTML vs JSON
+@app.get("/posts", response_class=HTMLResponse, include_in_schema=False)
+
+- response_class=HTMLResponse: send HTML (a page for humans) instead of JSON.
+- include_in_schema=False: hide from /docs. The route still works.
+- Pattern: /posts = for humans (HTML), /api/posts = for apps (JSON).
+- Stacking two decorators lets one function serve two URLs.
+
+## 7. Fake database
+posts: list[dict] = [ {...}, {...} ]
+
+- Stands in for a real database for now.
+- posts[0]['title'] = first post's title (lists start at 0).
+
+## 8. Coming next
+- Path parameters: /api/posts/{post_id}
+- Errors: HTTPException (404)
+- POST requests and Pydantic
